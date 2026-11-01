@@ -436,6 +436,12 @@ How alert-to-order automation works, step by step: [Nyria-LLC/trading-alert-auto
 
 Found an example the tester rejects or reads differently? Open an issue and name the example id.
 
+## Related repositories
+
+- [Nyria-LLC/trading-alert-automation](https://github.com/Nyria-LLC/trading-alert-automation) explains how an alert becomes an order.
+- [Nyria-LLC/nyria-mcp](https://github.com/Nyria-LLC/nyria-mcp) connects Claude, Cursor or any MCP client to a strategy.
+- [Nyria-LLC/ai-trading-bot-starter](https://github.com/Nyria-LLC/ai-trading-bot-starter) holds rules and prompts for building a TradingView bot with an AI assistant.
+
 ## Not financial advice
 
 Nothing here is financial advice or a trading strategy, and these examples say nothing about how any strategy performs. An automated order can lose money. You are responsible for the alerts you send, the orders they place and the account they trade in. Read the [risk disclosure](https://docs.nyria.io/risk-disclosure) and test on paper first.
