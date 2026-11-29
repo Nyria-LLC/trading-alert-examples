@@ -1,0 +1,6 @@
+{
+  "ticker": "BTC",
+  "action": "OPEN",
+  "direction": "LONG",
+  "order_type": "market"
+}

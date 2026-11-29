@@ -941,7 +941,8 @@
       "examples/webhook/tradier/buy-minimal.json",
       "examples/webhook/tastytrade/buy-minimal.json",
       "examples/webhook/alpaca/buy-minimal.json",
-      "examples/webhook/nyria-paper/buy-minimal.json"
+      "examples/webhook/nyria-paper/buy-minimal.json",
+      "examples/webhook/webull/buy-minimal.json"
     ],
     "expect": {
       "action": "OPEN",
@@ -959,7 +960,8 @@
       "examples/webhook/tradier/stock-open-long.json",
       "examples/webhook/tastytrade/stock-open-long.json",
       "examples/webhook/alpaca/stock-open-long.json",
-      "examples/webhook/nyria-paper/stock-open-long.json"
+      "examples/webhook/nyria-paper/stock-open-long.json",
+      "examples/webhook/webull/stock-open-long.json"
     ],
     "expect": {
       "action": "OPEN",
@@ -978,7 +980,8 @@
       "examples/webhook/tradier/stock-close-long.json",
       "examples/webhook/tastytrade/stock-close-long.json",
       "examples/webhook/alpaca/stock-close-long.json",
-      "examples/webhook/nyria-paper/stock-close-long.json"
+      "examples/webhook/nyria-paper/stock-close-long.json",
+      "examples/webhook/webull/stock-close-long.json"
     ],
     "expect": {
       "action": "CLOSE",
@@ -1482,6 +1485,251 @@
       "instrument": "SPY",
       "asset": "stocks",
       "orderType": "market"
+    }
+  },
+  {
+    "id": "webhook/futures-es-open-long",
+    "source": "webhook",
+    "asset": "futures",
+    "tester": "none",
+    "orders": [
+      "market"
+    ],
+    "files": [
+      "examples/webhook/tastytrade/futures-es-open-long.json",
+      "examples/webhook/tradovate/futures-es-open-long.json"
+    ],
+    "expect": {
+      "action": "OPEN",
+      "direction": "LONG",
+      "instrument": "ES",
+      "orderType": "market"
+    }
+  },
+  {
+    "id": "webhook/futures-es-close-long",
+    "source": "webhook",
+    "asset": "futures",
+    "tester": "none",
+    "orders": [
+      "market"
+    ],
+    "files": [
+      "examples/webhook/tastytrade/futures-es-close-long.json",
+      "examples/webhook/tradovate/futures-es-close-long.json"
+    ],
+    "expect": {
+      "action": "CLOSE",
+      "direction": "LONG",
+      "instrument": "ES"
+    }
+  },
+  {
+    "id": "webhook/futures-nq-open-short",
+    "source": "webhook",
+    "asset": "futures",
+    "tester": "none",
+    "orders": [
+      "market"
+    ],
+    "files": [
+      "examples/webhook/tastytrade/futures-nq-open-short.json",
+      "examples/webhook/tradovate/futures-nq-open-short.json"
+    ],
+    "expect": {
+      "action": "OPEN",
+      "direction": "SHORT",
+      "instrument": "NQ",
+      "orderType": "market"
+    }
+  },
+  {
+    "id": "webhook/futures-nq-close-short",
+    "source": "webhook",
+    "asset": "futures",
+    "tester": "none",
+    "orders": [
+      "market"
+    ],
+    "files": [
+      "examples/webhook/tastytrade/futures-nq-close-short.json",
+      "examples/webhook/tradovate/futures-nq-close-short.json"
+    ],
+    "expect": {
+      "action": "CLOSE",
+      "direction": "SHORT",
+      "instrument": "NQ"
+    }
+  },
+  {
+    "id": "webhook/futures-mes-open-long",
+    "source": "webhook",
+    "asset": "futures",
+    "tester": "none",
+    "orders": [
+      "market"
+    ],
+    "files": [
+      "examples/webhook/tastytrade/futures-mes-open-long.json",
+      "examples/webhook/tradovate/futures-mes-open-long.json"
+    ],
+    "expect": {
+      "action": "OPEN",
+      "direction": "LONG",
+      "instrument": "MES",
+      "orderType": "market"
+    }
+  },
+  {
+    "id": "webhook/futures-mes-close-long",
+    "source": "webhook",
+    "asset": "futures",
+    "tester": "none",
+    "orders": [
+      "market"
+    ],
+    "files": [
+      "examples/webhook/tastytrade/futures-mes-close-long.json",
+      "examples/webhook/tradovate/futures-mes-close-long.json"
+    ],
+    "expect": {
+      "action": "CLOSE",
+      "direction": "LONG",
+      "instrument": "MES"
+    }
+  },
+  {
+    "id": "webhook/futures-mnq-open-short",
+    "source": "webhook",
+    "asset": "futures",
+    "tester": "none",
+    "orders": [
+      "market"
+    ],
+    "files": [
+      "examples/webhook/tastytrade/futures-mnq-open-short.json",
+      "examples/webhook/tradovate/futures-mnq-open-short.json"
+    ],
+    "expect": {
+      "action": "OPEN",
+      "direction": "SHORT",
+      "instrument": "MNQ",
+      "orderType": "market"
+    }
+  },
+  {
+    "id": "webhook/futures-mnq-close-short",
+    "source": "webhook",
+    "asset": "futures",
+    "tester": "none",
+    "orders": [
+      "market"
+    ],
+    "files": [
+      "examples/webhook/tastytrade/futures-mnq-close-short.json",
+      "examples/webhook/tradovate/futures-mnq-close-short.json"
+    ],
+    "expect": {
+      "action": "CLOSE",
+      "direction": "SHORT",
+      "instrument": "MNQ"
+    }
+  },
+  {
+    "id": "webhook/perps-btc-open-long",
+    "source": "webhook",
+    "asset": "perps",
+    "tester": "none",
+    "orders": [
+      "market"
+    ],
+    "files": [
+      "examples/webhook/hyperliquid/perps-btc-open-long.json",
+      "examples/webhook/kraken-futures/perps-btc-open-long.json",
+      "examples/webhook/myfundedperps/perps-btc-open-long.json"
+    ],
+    "expect": {
+      "action": "OPEN",
+      "direction": "LONG",
+      "instrument": "BTC",
+      "orderType": "market"
+    }
+  },
+  {
+    "id": "webhook/perps-btc-close-long",
+    "source": "webhook",
+    "asset": "perps",
+    "tester": "none",
+    "orders": [
+      "market"
+    ],
+    "files": [
+      "examples/webhook/hyperliquid/perps-btc-close-long.json",
+      "examples/webhook/kraken-futures/perps-btc-close-long.json",
+      "examples/webhook/myfundedperps/perps-btc-close-long.json"
+    ],
+    "expect": {
+      "action": "CLOSE",
+      "direction": "LONG",
+      "instrument": "BTC"
+    }
+  },
+  {
+    "id": "webhook/perps-btc-open-short",
+    "source": "webhook",
+    "asset": "perps",
+    "tester": "none",
+    "orders": [
+      "market"
+    ],
+    "files": [
+      "examples/webhook/hyperliquid/perps-btc-open-short.json",
+      "examples/webhook/kraken-futures/perps-btc-open-short.json",
+      "examples/webhook/myfundedperps/perps-btc-open-short.json"
+    ],
+    "expect": {
+      "action": "OPEN",
+      "direction": "SHORT",
+      "instrument": "BTC",
+      "orderType": "market"
+    }
+  },
+  {
+    "id": "webhook/perps-btc-close-short",
+    "source": "webhook",
+    "asset": "perps",
+    "tester": "none",
+    "orders": [
+      "market"
+    ],
+    "files": [
+      "examples/webhook/hyperliquid/perps-btc-close-short.json",
+      "examples/webhook/kraken-futures/perps-btc-close-short.json",
+      "examples/webhook/myfundedperps/perps-btc-close-short.json"
+    ],
+    "expect": {
+      "action": "CLOSE",
+      "direction": "SHORT",
+      "instrument": "BTC"
+    }
+  },
+  {
+    "id": "webhook/perps-btc-open-limit",
+    "source": "webhook",
+    "asset": "perps",
+    "tester": "none",
+    "orders": [
+      "limit"
+    ],
+    "files": [
+      "examples/webhook/hyperliquid/perps-btc-open-limit.json"
+    ],
+    "expect": {
+      "action": "OPEN",
+      "direction": "LONG",
+      "instrument": "BTC",
+      "orderType": "limit",
+      "price": 64000
     }
   }
 ]

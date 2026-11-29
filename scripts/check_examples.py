@@ -21,6 +21,10 @@ under, and the reading it must produce. An entry lists every copy of the alert i
 The tester is asked once for each distinct text, source and asset type, so copies of
 the same alert in several folders cost one request.
 
+An entry with "tester": "none" holds an alert the tester has no asset type for
+(futures and crypto perps). It is checked offline: the body must parse, use only
+fields from the webhook payload reference, and read as "expect" says.
+
 Exit status is 0 only when every selected example matches.
 
 Usage:
@@ -59,6 +63,10 @@ DEFAULT_SAMPLE = {
     "bot_symbol": "SPY",
     "last_price": "640.5",
 }
+
+# Top-level keys the webhook payload reference lists for an entry or exit alert
+# without option legs (https://docs.nyria.io/webhook-reference).
+DOCUMENTED_KEYS = {"ticker", "instrument", "symbol", "action", "direction", "price", "order_type"}
 
 TRANSIENT_CODES = {"AI_UNAVAILABLE", "UNAVAILABLE"}
 MAX_WAIT = 90  # longest Retry-After, in seconds, the script will sit through
@@ -167,6 +175,30 @@ def compare(reading: dict, expect: dict) -> list[str]:
     return problems
 
 
+def offline_reading(filled: str, expect: dict, orders: list[str]) -> list[str]:
+    """Read an alert without the tester: documented fields only, and the reading in "expect"."""
+    body = json.loads(filled)
+    problems = []
+    unknown = sorted(set(body) - DOCUMENTED_KEYS)
+    if unknown:
+        problems.append(f"fields not in the webhook payload reference: {', '.join(unknown)}")
+    reading = {
+        "instrument": body.get("ticker") or body.get("instrument") or body.get("symbol"),
+        "action": body.get("action"),
+        "direction": body.get("direction"),
+        "orderType": body.get("order_type"),
+        "price": body.get("price"),
+    }
+    for key, want in expect.items():
+        if reading.get(key) != want:
+            problems.append(f"{key}: expected {want!r}, read {reading.get(key)!r}")
+    if "orderType" not in expect and reading["orderType"] is not None:
+        problems.append(f"orderType: not expected, read {reading['orderType']!r}")
+    if reading["orderType"] is not None and orders and reading["orderType"] not in orders:
+        problems.append(f"orderType {reading['orderType']!r} is not one of {orders}")
+    return problems
+
+
 def folder_readme(path: str) -> Path:
     return (ROOT / path).parent / "README.md"
 
@@ -236,6 +268,10 @@ def main() -> int:
                     except ValueError as err:
                         problems.append(f"{label}: not valid JSON once filled ({err})")
                         continue
+                if e.get("tester") == "none":
+                    problems += [f"{label}: {p}" for p in offline_reading(filled, c["expect"], e.get("orders", []))]
+                    lines.append(f'{c["asset"]} alert read offline (the tester has no {c["asset"]} asset type)')
+                    break
                 if args.offline:
                     lines.append("files ok (tester skipped)")
                     break

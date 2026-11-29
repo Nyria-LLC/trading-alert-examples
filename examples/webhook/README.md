@@ -1,6 +1,6 @@
 # Webhook alerts to a broker
 
-Post an alert from your own code to a Nyria strategy, and a bot places the order at Charles Schwab, Tradier, tastytrade, Alpaca or on Nyria Paper, the free simulated broker. Any program that can make an HTTPS request can do it: curl, Node, Go, a cron job, a spreadsheet script.
+Post an alert from your own code to a Nyria strategy, and a bot places the order at Charles Schwab, Tradier, tastytrade, Alpaca, Tradovate, Hyperliquid, Kraken Futures or My Funded Perps, or on Nyria Paper, the free simulated broker. It trades stocks, options up to 4 legs, futures, crypto spot and crypto perps. Any program that can make an HTTPS request can do it: curl, Node, Go, a cron job, a spreadsheet script.
 
 ## Pick your broker
 
@@ -11,6 +11,12 @@ Post an alert from your own code to a Nyria strategy, and a bot places the order
 | tastytrade | [Webhook alerts to tastytrade](tastytrade/README.md) |
 | Alpaca | [Webhook alerts to Alpaca](alpaca/README.md), with crypto |
 | Nyria Paper | [Webhook alerts to Nyria Paper](nyria-paper/README.md), with crypto |
+| Tradovate | [Webhook alerts to Tradovate](tradovate/README.md), futures: ES, NQ, MES, MNQ |
+| tastytrade futures | [Futures at tastytrade](tastytrade/README.md#futures) |
+| Hyperliquid | [Webhook alerts to Hyperliquid](hyperliquid/README.md), BTC perps |
+| Kraken Futures | [Webhook alerts to Kraken Futures](kraken-futures/README.md), BTC perps |
+| My Funded Perps | [Webhook alerts to My Funded Perps](myfundedperps/README.md), BTC perps |
+| Webull (Beta) | [Webhook alerts to Webull](webull/README.md) |
 
 The payload does not change with the broker. Nyria turns it into that broker's order format. Python scripts have their own folder: [Python](../python/README.md).
 

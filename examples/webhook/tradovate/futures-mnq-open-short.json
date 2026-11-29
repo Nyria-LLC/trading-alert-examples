@@ -1,0 +1,6 @@
+{
+  "ticker": "MNQ",
+  "action": "OPEN",
+  "direction": "SHORT",
+  "order_type": "market"
+}

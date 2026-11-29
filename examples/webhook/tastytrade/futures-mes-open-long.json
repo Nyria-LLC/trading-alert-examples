@@ -1,0 +1,6 @@
+{
+  "ticker": "MES",
+  "action": "OPEN",
+  "direction": "LONG",
+  "order_type": "market"
+}

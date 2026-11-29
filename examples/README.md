@@ -1,6 +1,6 @@
 # Examples
 
-One folder for each alert source and broker pair. Each folder holds a README that answers one question, for example "how do I automate TradingView alerts to Charles Schwab?", and the alert files it shows. Every file is read back by Nyria's alert tester through [`../scripts/check_examples.py`](../scripts/check_examples.py).
+One folder for each alert source and broker pair. Each folder holds a README that answers one question, for example "how do I automate TradingView alerts to Charles Schwab?", and the alert files it shows. Every file is checked by [`../scripts/check_examples.py`](../scripts/check_examples.py): stock, option and crypto spot alerts are read back by Nyria's alert tester, and futures and perps alerts, which the tester has no asset type for, are checked offline against the webhook payload reference.
 
 ```text
 examples/<source>/<broker>/README.md
@@ -21,5 +21,13 @@ The alert does not change with the broker. A message that works for Schwab works
 - Crypto spot files exist for Alpaca and Nyria Paper only. Schwab, Tradier and tastytrade do not carry crypto through Nyria.
 - `MODIFY` re-prices a resting limit order at Tradier and Alpaca. Schwab and tastytrade refuse it.
 - Nyria Paper refuses options alerts while the options market is closed.
+
+More webhook folders, with the same alert format:
+
+| Asset | Folders |
+|---|---|
+| Futures: ES, NQ, MES, MNQ at market | [tastytrade](webhook/tastytrade/README.md), [Tradovate](webhook/tradovate/README.md) |
+| Crypto perps: BTC | [Hyperliquid](webhook/hyperliquid/README.md), [Kraken Futures](webhook/kraken-futures/README.md), [My Funded Perps](webhook/myfundedperps/README.md) |
+| Stocks at a Beta broker | [Webull](webhook/webull/README.md) |
 
 Shared files: [`tradingview/pine`](tradingview/pine) holds the Pine Script v6 examples, [`webhook`](webhook) holds the curl and Node senders, and [`python`](python) holds the Python sender.

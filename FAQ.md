@@ -44,7 +44,15 @@ Send the real alerts to a bot on Nyria Paper. It is free, needs no broker and fi
 
 ## Can alerts trade crypto?
 
-At Alpaca and on Nyria Paper, as spot. Schwab and Tradier do not carry crypto, and tastytrade disabled crypto in its API on 29 June 2026. More: [Alpaca automated trading](https://nyria.io/guides/alpaca-automated-trading). Files: [examples/webhook/alpaca](examples/webhook/alpaca/README.md).
+Yes, as spot, live at Binance, Coinbase, OKX, MEXC, Kraken and Alpaca, and on Nyria Paper. Schwab and Tradier do not carry crypto, and tastytrade disabled crypto in its API on 29 June 2026. More: [Alpaca automated trading](https://nyria.io/guides/alpaca-automated-trading). Files: [examples/webhook/alpaca](examples/webhook/alpaca/README.md).
+
+## Can alerts trade futures such as ES and NQ?
+
+Yes, at tastytrade and Tradovate, as market orders in your own account. Name the contract by its root, such as `ES`, `NQ`, `MES` or `MNQ`. The bot sets the number of contracts, and stop, bracket and OCO orders are refused for futures. More: [Which futures can I automate with Nyria?](https://nyria.io/futures). Files: [examples/webhook/tradovate](examples/webhook/tradovate/README.md) and [examples/webhook/tastytrade](examples/webhook/tastytrade/README.md).
+
+## Can alerts trade crypto perps such as BTC?
+
+Yes, at Hyperliquid, Kraken Futures and My Funded Perps, long and short, in your own account. Hyperliquid takes market and limit orders, and the other two take market orders. Perpetual positions can be liquidated, and Nyria adds no stop. More: [Which crypto perps can I automate with Nyria?](https://nyria.io/perps). Files: [examples/webhook/hyperliquid](examples/webhook/hyperliquid/README.md).
 
 ## Is automated trading profitable?
 

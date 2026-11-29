@@ -275,9 +275,125 @@ File: [`option-credit-spread.json`](option-credit-spread.json)
 
 File: [`option-iron-condor.json`](option-iron-condor.json)
 
+### Futures
+
+Futures take market orders only. Name the contract by its root. Nyria trades tastytrade's active front month, up to 10 contracts per entry, and the bot sets the number: a contract count, or a budget per entry that buys whole contracts. Your tastytrade account needs futures approval, and you accept the Futures Risk Disclosure before a bot trades futures live. Set the strategy's asset type to Futures.
+
+#### E-mini S&P 500 (ES)
+
+**E-mini S&P 500 long entry at market.** Buys to open an ES long at market. The bot sets the number of contracts.
+
+```json
+{
+  "ticker": "ES",
+  "action": "OPEN",
+  "direction": "LONG",
+  "order_type": "market"
+}
+```
+
+File: [`futures-es-open-long.json`](futures-es-open-long.json)
+
+**E-mini S&P 500 long exit.** Sells to close the ES long.
+
+```json
+{
+  "ticker": "ES",
+  "action": "CLOSE",
+  "direction": "LONG"
+}
+```
+
+File: [`futures-es-close-long.json`](futures-es-close-long.json)
+
+#### E-mini Nasdaq-100 (NQ)
+
+**E-mini Nasdaq-100 short entry at market.** Sells to open an NQ short.
+
+```json
+{
+  "ticker": "NQ",
+  "action": "OPEN",
+  "direction": "SHORT",
+  "order_type": "market"
+}
+```
+
+File: [`futures-nq-open-short.json`](futures-nq-open-short.json)
+
+**E-mini Nasdaq-100 short exit.** Buys to cover the NQ short.
+
+```json
+{
+  "ticker": "NQ",
+  "action": "CLOSE",
+  "direction": "SHORT"
+}
+```
+
+File: [`futures-nq-close-short.json`](futures-nq-close-short.json)
+
+#### Micro E-mini S&P 500 (MES)
+
+**Micro E-mini S&P 500 long entry at market.** Buys to open an MES long.
+
+```json
+{
+  "ticker": "MES",
+  "action": "OPEN",
+  "direction": "LONG",
+  "order_type": "market"
+}
+```
+
+File: [`futures-mes-open-long.json`](futures-mes-open-long.json)
+
+**Micro E-mini S&P 500 long exit.** Sells to close the MES long.
+
+```json
+{
+  "ticker": "MES",
+  "action": "CLOSE",
+  "direction": "LONG"
+}
+```
+
+File: [`futures-mes-close-long.json`](futures-mes-close-long.json)
+
+#### Micro E-mini Nasdaq-100 (MNQ)
+
+**Micro E-mini Nasdaq-100 short entry at market.** Sells to open an MNQ short.
+
+```json
+{
+  "ticker": "MNQ",
+  "action": "OPEN",
+  "direction": "SHORT",
+  "order_type": "market"
+}
+```
+
+File: [`futures-mnq-open-short.json`](futures-mnq-open-short.json)
+
+**Micro E-mini Nasdaq-100 short exit.** Buys to cover the MNQ short.
+
+```json
+{
+  "ticker": "MNQ",
+  "action": "CLOSE",
+  "direction": "SHORT"
+}
+```
+
+File: [`futures-mnq-close-short.json`](futures-mnq-close-short.json)
+
 ## How do options alerts work at tastytrade?
 
 tastytrade takes options as single legs or spreads of up to 4 legs, sent as one order, all on one expiration. With contract selection set to Provided in alert, send a `legs` array with one entry per leg: `side` (`CALL` or `PUT`), `strike`, `expiration` as `YYYY-MM-DD`, and `action` (`buy_to_open`, `sell_to_open`, `buy_to_close` or `sell_to_close`). With From my rules, send no `legs` and the strategy's leg rules pick the contract. Calendars, diagonals and ratio spreads cannot be built, because every leg shares one expiration and one quantity. Change the strikes and the expiration in these files to a contract that exists on the day you use them.
+
+## Can I trade futures at tastytrade?
+
+Yes. tastytrade trades CME futures through Nyria, long and short, as market orders sent as Day. Stop, trailing, bracket and OCO orders are refused for futures, and Nyria does not roll a position. An alert cannot set the contract count: the bot does, and a `quantity` key is ignored. See [Futures in the docs](https://docs.nyria.io/equity-types#futures) and [which futures Nyria trades](https://nyria.io/futures).
 
 ## Can I trade crypto at tastytrade?
 
@@ -298,6 +414,7 @@ An alert cannot:
 - Live accounts only, connected through tastytrade's own sign-in. The password goes to tastytrade and never to Nyria.
 - Market and limit orders. A spread goes as one order for all its legs, priced as a net debit or credit when it is a limit order.
 - Day and Good till canceled go to tastytrade as set. tastytrade has no fill or kill, so a strategy set to Fill or kill sends Day.
+- Futures are market orders only, whole contracts, up to 10 per entry, on tastytrade's active front month.
 - Stocks in whole shares and options in whole contracts. Defined-risk spreads need options level 3 or higher at tastytrade.
 - Crypto trading has been disabled through tastytrade's API since 29 June 2026. A crypto alert fails the entry with a crypto unavailable notice. Use Alpaca or Nyria Paper for crypto.
 - MODIFY is refused at tastytrade. To re-price a resting entry, send CANCEL, then a new OPEN.

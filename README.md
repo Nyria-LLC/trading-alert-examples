@@ -1,10 +1,10 @@
 # trading-alert-examples
 
-Copy-pasteable alert messages for [Nyria](https://nyria.io): how to automate TradingView alerts to Charles Schwab, Tradier, tastytrade and Alpaca, and how to send the same orders from TrendSpider, Discord, Telegram, Python or any webhook.
+Copy-pasteable alert messages for [Nyria](https://nyria.io), which turns trade alerts into orders in your own brokerage account. Nyria trades stocks, options up to 4 legs, [futures](https://nyria.io/futures), crypto spot and crypto [perps](https://nyria.io/perps). Alerts come from TradingView, TrendSpider, Discord, Telegram, webhooks or AI agents over MCP. This repository shows how to automate TradingView alerts to Charles Schwab, Tradier, tastytrade and Alpaca, how to send the same orders from TrendSpider, Discord, Telegram, Python or a webhook, and the alerts for futures at tastytrade and Tradovate, BTC perps at Hyperliquid, Kraken Futures and My Funded Perps, and stocks at Webull (Beta).
 
 **How do I automate TradingView alerts to a broker?** Create a strategy in Nyria with TradingView as the alert source, connect your Charles Schwab, Tradier, tastytrade or Alpaca account (or the free Nyria Paper simulator), and paste the strategy's webhook URL into the alert's Webhook URL box. The alert message names a ticker, a side and whether it opens or closes a position. Nyria reads it and a bot places the order in your own account. TradingView needs a paid plan with two-factor sign-in on to send webhooks. An alert cannot set the size of an order or attach a stop, and live trading is from $15 a month.
 
-Every alert in this repository is listed in [`alerts.json`](alerts.json) and run through Nyria's public [alert tester](https://nyria.io/tools/alert-tester) by [`scripts/check_examples.py`](scripts/check_examples.py), so each one is read the way this page says it is.
+Every alert in this repository is listed in [`alerts.json`](alerts.json) and checked by [`scripts/check_examples.py`](scripts/check_examples.py). Stock, option and crypto spot alerts run through Nyria's public [alert tester](https://nyria.io/tools/alert-tester), so each is read the way this page says it is. The tester has no futures or perps asset type, so those alerts are checked offline against the fields in the [webhook payload reference](https://docs.nyria.io/webhook-reference).
 
 ## Questions answered
 
@@ -13,6 +13,9 @@ Every alert in this repository is listed in [`alerts.json`](alerts.json) and run
 - [How do I send alerts from TrendSpider, Discord, Telegram, Python or a custom webhook?](#alert-sources)
 - [Can alerts trade options and multi-leg spreads?](#options-single-and-multi-leg)
 - [Can alerts trade crypto?](#crypto)
+- [Can alerts trade futures such as ES and NQ?](#futures)
+- [Can alerts trade crypto perps such as BTC?](#crypto-perps)
+- [Can I automate Webull trades?](#webull-beta)
 - [How is an alert read, and what can it not do?](#how-an-alert-is-read)
 - [How do I check an alert before it trades?](#check-an-alert-before-it-fires)
 - [Short answers to common questions](FAQ.md)
@@ -371,7 +374,7 @@ Change the strikes and the expiration to a contract that exists on the day you u
 
 ## Crypto
 
-Crypto spot trades at Alpaca and on Nyria Paper. Schwab and Tradier do not carry it, and tastytrade disabled crypto in its API on 29 June 2026. Use a crypto ticker such as `BTCUSD`:
+Crypto spot trades live at Binance, Coinbase, OKX, MEXC, Kraken and Alpaca, and on Nyria Paper. Schwab and Tradier do not carry it, and tastytrade disabled crypto in its API on 29 June 2026. The files here show Alpaca and Nyria Paper. Use a crypto ticker such as `BTCUSD`:
 
 ```json
 {
@@ -382,6 +385,40 @@ Crypto spot trades at Alpaca and on Nyria Paper. Schwab and Tradier do not carry
 ```
 
 Crypto orders go to Alpaca as good till canceled, in fractions: a $100 entry with BTC at $64,000 buys 0.00156 BTC. Folders: [Alpaca](examples/tradingview/alpaca/README.md) and [Nyria Paper](examples/tradingview/nyria-paper/README.md).
+
+## Futures
+
+Nyria trades CME futures live at tastytrade and Tradovate, long and short, in your own account. Both take market orders only. Name the contract by its root, such as `ES`, `NQ`, `MES` or `MNQ`, and send an open or a close:
+
+```json
+{
+  "ticker": "ES",
+  "action": "OPEN",
+  "direction": "LONG",
+  "order_type": "market"
+}
+```
+
+The alert carries no contract count. The bot sets it, as a contract count or as a budget per entry that buys whole contracts, and tastytrade takes up to 10 contracts per entry. Stop, trailing, bracket and OCO orders are refused for futures, so exits come from your exit alerts. Nyria trades the front month and does not roll a position. Files for ES, NQ, MES and MNQ: [tastytrade](examples/webhook/tastytrade/README.md) and [Tradovate](examples/webhook/tradovate/README.md). Which contracts Nyria trades: [nyria.io/futures](https://nyria.io/futures).
+
+## Crypto perps
+
+Crypto perpetual futures trade live at Hyperliquid, Kraken Futures and My Funded Perps, long and short, in your own account. Name the market by its ticker, such as `BTC`:
+
+```json
+{
+  "ticker": "BTC",
+  "action": "OPEN",
+  "direction": "LONG",
+  "order_type": "market"
+}
+```
+
+The bot's budget per entry sets the position's size in dollars, and leverage sets the margin held against it. Perpetual positions can be liquidated. Nyria places only the orders your alerts ask for, adds no stop and does not top up your margin. Hyperliquid takes market and limit orders. Kraken Futures and My Funded Perps take market orders only and refuse the rest with a message that says so. Hyperliquid is not available to US persons. Files: [Hyperliquid](examples/webhook/hyperliquid/README.md), [Kraken Futures](examples/webhook/kraken-futures/README.md) and [My Funded Perps](examples/webhook/myfundedperps/README.md). Which markets: [nyria.io/perps](https://nyria.io/perps).
+
+## Webull (Beta)
+
+Webull connects in Beta, for stocks and options. The alert is the same as at the other brokers, and the bot you deploy decides where the order goes. Files: [examples/webhook/webull](examples/webhook/webull/README.md).
 
 ## How an alert is read
 
