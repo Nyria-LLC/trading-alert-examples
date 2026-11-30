@@ -18,7 +18,7 @@ examples/<source>/<broker>/*.json | *.txt
 
 The alert does not change with the broker. A message that works for Schwab works for Tradier, tastytrade, Alpaca and Nyria Paper, because the bot you deploy decides where the order goes. The broker folders differ in how the broker connects, which assets it carries and what it refuses:
 
-- Crypto spot files exist for Alpaca and Nyria Paper only. Schwab, Tradier and tastytrade do not carry crypto through Nyria.
+- Crypto spot files exist for Alpaca and Nyria Paper, and as webhook alerts for Binance, Coinbase, Kraken, MEXC and OKX. Schwab, Tradier and tastytrade do not carry crypto through Nyria.
 - `MODIFY` re-prices a resting limit order at Tradier and Alpaca. Schwab and tastytrade refuse it.
 - Nyria Paper refuses options alerts while the options market is closed.
 
@@ -27,6 +27,7 @@ More webhook folders, with the same alert format:
 | Asset | Folders |
 |---|---|
 | Futures: ES, NQ, MES, MNQ at market | [tastytrade](webhook/tastytrade/README.md), [Tradovate](webhook/tradovate/README.md) |
+| Crypto spot: BTC, ETH, SOL | [Binance](webhook/binance/README.md), [Coinbase](webhook/coinbase/README.md), [Kraken](webhook/kraken/README.md), [MEXC](webhook/mexc/README.md), [OKX](webhook/okx/README.md) |
 | Crypto perps: BTC | [Hyperliquid](webhook/hyperliquid/README.md), [Kraken Futures](webhook/kraken-futures/README.md), [My Funded Perps](webhook/myfundedperps/README.md) |
 | Stocks at a Beta broker | [Webull](webhook/webull/README.md) |
 

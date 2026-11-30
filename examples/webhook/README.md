@@ -1,6 +1,6 @@
 # Webhook alerts to a broker
 
-Post an alert from your own code to a Nyria strategy, and a bot places the order at Charles Schwab, Tradier, tastytrade, Alpaca, Tradovate, Hyperliquid, Kraken Futures or My Funded Perps, or on Nyria Paper, the free simulated broker. It trades stocks, options up to 4 legs, futures, crypto spot and crypto perps. Any program that can make an HTTPS request can do it: curl, Node, Go, a cron job, a spreadsheet script.
+Post an alert from your own code to a Nyria strategy, and a bot places the order at Charles Schwab, Tradier, tastytrade, Alpaca, Tradovate, Binance, Coinbase, Kraken, MEXC, OKX, Hyperliquid, Kraken Futures or My Funded Perps, or on Nyria Paper, the free simulated broker. It trades stocks, options up to 4 legs, futures, crypto spot and crypto perps. Any program that can make an HTTPS request can do it: curl, Node, Go, a cron job, a spreadsheet script.
 
 ## Pick your broker
 
@@ -13,6 +13,11 @@ Post an alert from your own code to a Nyria strategy, and a bot places the order
 | Nyria Paper | [Webhook alerts to Nyria Paper](nyria-paper/README.md), with crypto |
 | Tradovate | [Webhook alerts to Tradovate](tradovate/README.md), futures: ES, NQ, MES, MNQ |
 | tastytrade futures | [Futures at tastytrade](tastytrade/README.md#futures) |
+| Binance | [Webhook alerts to Binance](binance/README.md), crypto spot |
+| Coinbase | [Webhook alerts to Coinbase](coinbase/README.md), crypto spot |
+| Kraken | [Webhook alerts to Kraken](kraken/README.md), crypto spot |
+| MEXC | [Webhook alerts to MEXC](mexc/README.md), crypto spot |
+| OKX | [Webhook alerts to OKX](okx/README.md), crypto spot |
 | Hyperliquid | [Webhook alerts to Hyperliquid](hyperliquid/README.md), BTC perps |
 | Kraken Futures | [Webhook alerts to Kraken Futures](kraken-futures/README.md), BTC perps |
 | My Funded Perps | [Webhook alerts to My Funded Perps](myfundedperps/README.md), BTC perps |

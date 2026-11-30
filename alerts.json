@@ -1731,5 +1731,220 @@
       "orderType": "limit",
       "price": 64000
     }
+  },
+  {
+    "id": "webhook/binance-crypto-open-limit",
+    "source": "webhook",
+    "asset": "crypto",
+    "files": [
+      "examples/webhook/binance/crypto-open-limit.json"
+    ],
+    "expect": {
+      "action": "OPEN",
+      "direction": "LONG",
+      "asset": "crypto",
+      "orderType": "limit",
+      "instrument": "BTCUSDT"
+    }
+  },
+  {
+    "id": "webhook/binance-crypto-open-long",
+    "source": "webhook",
+    "asset": "crypto",
+    "files": [
+      "examples/webhook/binance/crypto-open-long.json"
+    ],
+    "expect": {
+      "action": "OPEN",
+      "direction": "LONG",
+      "asset": "crypto",
+      "instrument": "BTCUSDT"
+    }
+  },
+  {
+    "id": "webhook/binance-crypto-close-long",
+    "source": "webhook",
+    "asset": "crypto",
+    "files": [
+      "examples/webhook/binance/crypto-close-long.json"
+    ],
+    "expect": {
+      "action": "CLOSE",
+      "direction": "LONG",
+      "asset": "crypto",
+      "instrument": "BTCUSDT"
+    }
+  },
+  {
+    "id": "webhook/coinbase-crypto-open-limit",
+    "source": "webhook",
+    "asset": "crypto",
+    "files": [
+      "examples/webhook/coinbase/crypto-open-limit.json"
+    ],
+    "expect": {
+      "action": "OPEN",
+      "direction": "LONG",
+      "asset": "crypto",
+      "orderType": "limit",
+      "instrument": "ETHUSDT"
+    }
+  },
+  {
+    "id": "webhook/coinbase-crypto-open-long",
+    "source": "webhook",
+    "asset": "crypto",
+    "files": [
+      "examples/webhook/coinbase/crypto-open-long.json"
+    ],
+    "expect": {
+      "action": "OPEN",
+      "direction": "LONG",
+      "asset": "crypto",
+      "instrument": "ETHUSDT"
+    }
+  },
+  {
+    "id": "webhook/coinbase-crypto-close-long",
+    "source": "webhook",
+    "asset": "crypto",
+    "files": [
+      "examples/webhook/coinbase/crypto-close-long.json"
+    ],
+    "expect": {
+      "action": "CLOSE",
+      "direction": "LONG",
+      "asset": "crypto",
+      "instrument": "ETHUSDT"
+    }
+  },
+  {
+    "id": "webhook/kraken-crypto-open-limit",
+    "source": "webhook",
+    "asset": "crypto",
+    "files": [
+      "examples/webhook/kraken/crypto-open-limit.json"
+    ],
+    "expect": {
+      "action": "OPEN",
+      "direction": "LONG",
+      "asset": "crypto",
+      "orderType": "limit",
+      "instrument": "SOLUSDT"
+    }
+  },
+  {
+    "id": "webhook/kraken-crypto-open-long",
+    "source": "webhook",
+    "asset": "crypto",
+    "files": [
+      "examples/webhook/kraken/crypto-open-long.json"
+    ],
+    "expect": {
+      "action": "OPEN",
+      "direction": "LONG",
+      "asset": "crypto",
+      "instrument": "SOLUSDT"
+    }
+  },
+  {
+    "id": "webhook/kraken-crypto-close-long",
+    "source": "webhook",
+    "asset": "crypto",
+    "files": [
+      "examples/webhook/kraken/crypto-close-long.json"
+    ],
+    "expect": {
+      "action": "CLOSE",
+      "direction": "LONG",
+      "asset": "crypto",
+      "instrument": "SOLUSDT"
+    }
+  },
+  {
+    "id": "webhook/mexc-crypto-open-limit",
+    "source": "webhook",
+    "asset": "crypto",
+    "files": [
+      "examples/webhook/mexc/crypto-open-limit.json"
+    ],
+    "expect": {
+      "action": "OPEN",
+      "direction": "LONG",
+      "asset": "crypto",
+      "orderType": "limit",
+      "instrument": "BTCUSDT"
+    }
+  },
+  {
+    "id": "webhook/mexc-crypto-open-long",
+    "source": "webhook",
+    "asset": "crypto",
+    "files": [
+      "examples/webhook/mexc/crypto-open-long.json"
+    ],
+    "expect": {
+      "action": "OPEN",
+      "direction": "LONG",
+      "asset": "crypto",
+      "instrument": "BTCUSDT"
+    }
+  },
+  {
+    "id": "webhook/mexc-crypto-close-long",
+    "source": "webhook",
+    "asset": "crypto",
+    "files": [
+      "examples/webhook/mexc/crypto-close-long.json"
+    ],
+    "expect": {
+      "action": "CLOSE",
+      "direction": "LONG",
+      "asset": "crypto",
+      "instrument": "BTCUSDT"
+    }
+  },
+  {
+    "id": "webhook/okx-crypto-open-market",
+    "source": "webhook",
+    "asset": "crypto",
+    "files": [
+      "examples/webhook/okx/crypto-open-market.json"
+    ],
+    "expect": {
+      "action": "OPEN",
+      "direction": "LONG",
+      "asset": "crypto",
+      "orderType": "market",
+      "instrument": "SOLUSDT"
+    }
+  },
+  {
+    "id": "webhook/okx-crypto-open-long",
+    "source": "webhook",
+    "asset": "crypto",
+    "files": [
+      "examples/webhook/okx/crypto-open-long.json"
+    ],
+    "expect": {
+      "action": "OPEN",
+      "direction": "LONG",
+      "asset": "crypto",
+      "instrument": "SOLUSDT"
+    }
+  },
+  {
+    "id": "webhook/okx-crypto-close-long",
+    "source": "webhook",
+    "asset": "crypto",
+    "files": [
+      "examples/webhook/okx/crypto-close-long.json"
+    ],
+    "expect": {
+      "action": "CLOSE",
+      "direction": "LONG",
+      "asset": "crypto",
+      "instrument": "SOLUSDT"
+    }
   }
 ]

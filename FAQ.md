@@ -44,7 +44,7 @@ Send the real alerts to a bot on Nyria Paper. It is free, needs no broker and fi
 
 ## Can alerts trade crypto?
 
-Yes, as spot, live at Binance, Coinbase, OKX, MEXC, Kraken and Alpaca, and on Nyria Paper. Schwab and Tradier do not carry crypto, and tastytrade disabled crypto in its API on 29 June 2026. More: [Alpaca automated trading](https://nyria.io/guides/alpaca-automated-trading). Files: [examples/webhook/alpaca](examples/webhook/alpaca/README.md).
+Yes, as spot, live at Binance, Coinbase, OKX, MEXC, Kraken and Alpaca, and on Nyria Paper. Schwab and Tradier do not carry crypto, and tastytrade disabled crypto in its API on 29 June 2026. Crypto takes market and limit orders, and OKX takes market orders only. Nyria attaches no stop loss or take profit. More: [Alpaca automated trading](https://nyria.io/guides/alpaca-automated-trading). Files: [Binance](examples/webhook/binance/README.md), [Coinbase](examples/webhook/coinbase/README.md), [Kraken](examples/webhook/kraken/README.md), [MEXC](examples/webhook/mexc/README.md), [OKX](examples/webhook/okx/README.md) and [Alpaca](examples/webhook/alpaca/README.md).
 
 ## Can alerts trade futures such as ES and NQ?
 

@@ -1,6 +1,6 @@
 # trading-alert-examples
 
-Copy-pasteable alert messages for [Nyria](https://nyria.io), which turns trade alerts into orders in your own brokerage account. Nyria trades stocks, options up to 4 legs, [futures](https://nyria.io/futures), crypto spot and crypto [perps](https://nyria.io/perps). Alerts come from TradingView, TrendSpider, Discord, Telegram, webhooks or AI agents over MCP. This repository shows how to automate TradingView alerts to Charles Schwab, Tradier, tastytrade and Alpaca, how to send the same orders from TrendSpider, Discord, Telegram, Python or a webhook, and the alerts for futures at tastytrade and Tradovate, BTC perps at Hyperliquid, Kraken Futures and My Funded Perps, and stocks at Webull (Beta).
+Copy-pasteable alert messages for [Nyria](https://nyria.io), which turns trade alerts into orders in your own brokerage account. Nyria trades stocks, options up to 4 legs, [futures](https://nyria.io/futures), crypto spot and crypto [perps](https://nyria.io/perps). Alerts come from TradingView, TrendSpider, Discord, Telegram, webhooks or AI agents over MCP. This repository shows how to automate TradingView alerts to Charles Schwab, Tradier, tastytrade and Alpaca, how to send the same orders from TrendSpider, Discord, Telegram, Python or a webhook, and the alerts for futures at tastytrade and Tradovate, crypto spot at Binance, Coinbase, Kraken, MEXC and OKX, BTC perps at Hyperliquid, Kraken Futures and My Funded Perps, and stocks at Webull (Beta).
 
 **How do I automate TradingView alerts to a broker?** Create a strategy in Nyria with TradingView as the alert source, connect your Charles Schwab, Tradier, tastytrade or Alpaca account (or the free Nyria Paper simulator), and paste the strategy's webhook URL into the alert's Webhook URL box. The alert message names a ticker, a side and whether it opens or closes a position. Nyria reads it and a bot places the order in your own account. TradingView needs a paid plan with two-factor sign-in on to send webhooks. An alert cannot set the size of an order or attach a stop, and live trading is from $15 a month.
 
@@ -13,6 +13,7 @@ Every alert in this repository is listed in [`alerts.json`](alerts.json) and che
 - [How do I send alerts from TrendSpider, Discord, Telegram, Python or a custom webhook?](#alert-sources)
 - [Can alerts trade options and multi-leg spreads?](#options-single-and-multi-leg)
 - [Can alerts trade crypto?](#crypto)
+- [How do I automate TradingView alerts to Binance, Coinbase, Kraken, MEXC or OKX?](#crypto)
 - [Can alerts trade futures such as ES and NQ?](#futures)
 - [Can alerts trade crypto perps such as BTC?](#crypto-perps)
 - [Can I automate Webull trades?](#webull-beta)
@@ -374,17 +375,31 @@ Change the strikes and the expiration to a contract that exists on the day you u
 
 ## Crypto
 
-Crypto spot trades live at Binance, Coinbase, OKX, MEXC, Kraken and Alpaca, and on Nyria Paper. Schwab and Tradier do not carry it, and tastytrade disabled crypto in its API on 29 June 2026. The files here show Alpaca and Nyria Paper. Use a crypto ticker such as `BTCUSD`:
+Crypto spot trades live at Binance, Coinbase, OKX, MEXC, Kraken and Alpaca, and on Nyria Paper. Schwab and Tradier do not carry it, and tastytrade disabled crypto in its API on 29 June 2026. Name the pair the way the exchange lists it, such as `BTCUSDT` at Binance:
 
 ```json
 {
-  "ticker": "BTCUSD",
+  "ticker": "BTCUSDT",
   "action": "OPEN",
-  "direction": "LONG"
+  "direction": "LONG",
+  "order_type": "limit",
+  "price": 60000
 }
 ```
 
-Crypto orders go to Alpaca as good till canceled, in fractions: a $100 entry with BTC at $64,000 buys 0.00156 BTC. Folders: [Alpaca](examples/tradingview/alpaca/README.md) and [Nyria Paper](examples/tradingview/nyria-paper/README.md).
+Crypto takes market and limit orders. Nyria attaches no stop loss or take profit, so exits come from your exit alerts. OKX takes market orders only. Each bot sizes the order from its budget per entry, and an alert cannot change it. The same body works in a TradingView alert's Message box.
+
+| Exchange | Example alert | Files | On nyria.io |
+|---|---|---|---|
+| Binance | `BTCUSDT` limit entry | [examples/webhook/binance](examples/webhook/binance/README.md) | [TradingView alerts to Binance](https://nyria.io/automate/tradingview-to-binance) |
+| Coinbase | `ETHUSDT` limit entry | [examples/webhook/coinbase](examples/webhook/coinbase/README.md) | [TradingView alerts to Coinbase](https://nyria.io/automate/tradingview-to-coinbase) |
+| Kraken | `SOLUSDT` limit entry | [examples/webhook/kraken](examples/webhook/kraken/README.md) | [TradingView alerts to Kraken](https://nyria.io/automate/tradingview-to-kraken) |
+| MEXC | `BTCUSDT` limit entry | [examples/webhook/mexc](examples/webhook/mexc/README.md) | [TradingView alerts to MEXC](https://nyria.io/automate/tradingview-to-mexc) |
+| OKX | `SOLUSDT` market entry | [examples/webhook/okx](examples/webhook/okx/README.md) | [TradingView alerts to OKX](https://nyria.io/automate/tradingview-to-okx) |
+| Alpaca | `BTCUSD` entry, exit and limit entry | [examples/webhook/alpaca](examples/webhook/alpaca/README.md) | [TradingView alerts to Alpaca](https://nyria.io/automate/tradingview-to-alpaca) |
+| Nyria Paper | `BTCUSD` entry, exit and limit entry | [examples/webhook/nyria-paper](examples/webhook/nyria-paper/README.md) | [TradingView alerts to Nyria Paper](https://nyria.io/automate/tradingview-to-paper) |
+
+Each folder holds an entry, an entry that leaves the order type to the strategy, and an exit. Crypto orders go to Alpaca as good till canceled, in fractions: a $100 entry with BTC at $64,000 buys 0.00156 BTC. The Alpaca and Nyria Paper folders also have TradingView, Discord, Telegram and Python versions: [Alpaca](examples/tradingview/alpaca/README.md) and [Nyria Paper](examples/tradingview/nyria-paper/README.md).
 
 ## Futures
 

@@ -1,0 +1,7 @@
+{
+  "ticker": "BTCUSDT",
+  "action": "OPEN",
+  "direction": "LONG",
+  "order_type": "limit",
+  "price": 60000
+}
