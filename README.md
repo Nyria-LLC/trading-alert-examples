@@ -433,7 +433,7 @@ The bot's budget per entry sets the position's size in dollars, and leverage set
 
 ## Webull (Beta)
 
-Webull connects in Beta, for stocks and options. The alert is the same as at the other brokers, and the bot you deploy decides where the order goes. Files: [examples/webhook/webull](examples/webhook/webull/README.md).
+Webull connects in Beta, for stocks and options. The alert is the same as at the other brokers, and the bot you deploy decides where the order goes. Files: [examples/webhook/webull](examples/webhook/webull/README.md). Guide: [TradingView alerts to Webull](https://nyria.io/automate/tradingview-to-webull).
 
 ## How an alert is read
 
@@ -472,6 +472,12 @@ The script needs only the Python 3 standard library. The tester is rate limited,
 - [Telegram alerts to broker orders](https://nyria.io/guides/telegram-alerts-to-broker)
 - [Which brokers TradingView alerts can trade](https://nyria.io/guides/which-brokers-tradingview-alerts-can-trade)
 - [Webhook payload reference](https://docs.nyria.io/webhook-reference)
+- [TrendSpider alerts to Charles Schwab](https://nyria.io/automate/trendspider-to-schwab)
+- [Discord alerts to Charles Schwab](https://nyria.io/automate/discord-to-schwab)
+- [Telegram alerts to Charles Schwab](https://nyria.io/automate/telegram-to-schwab)
+- [Webhook alerts to Alpaca](https://nyria.io/automate/webhook-to-alpaca)
+- [Nyria vs TradersPost](https://nyria.io/compare/traderspost)
+- [Nyria vs SignalStack](https://nyria.io/compare/signalstack)
 - Every source and broker pair, for example [TradingView to Alpaca](https://nyria.io/automate/tradingview-to-alpaca), is listed under [nyria.io/automate](https://nyria.io/automate).
 
 ## Repository layout
