@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "nyria": {
+      "url": "https://api.nyria.io/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:NYRIA_MCP_TOKEN}"
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+// Nyria example: one entry, a stop and a target, each sent as its own alert.
+//
+// Nyria places market and limit orders only. It sends no stop or bracket order to the broker,
+// and a live account refuses stop_loss and take_profit fields on an alert. So this strategy
+// watches the stop and the target on the chart and sends a plain CLOSE alert when either one
+// is hit. Nyria closes the whole position on that alert.
+//
+// Where the webhook URL goes
+//   1. In Nyria, create a strategy with TradingView as the alert source. Open its
+//      Integration tab and copy the webhook URL. It has the form
+//      https://trades.nyria.io/webhooks/<your-strategy-token>
+//   2. Add this script to a chart, then open the alert dialog (Alt+A, or Option+A on a Mac).
+//   3. Condition: this strategy. Choose "Order fills only".
+//   4. Message: replace the text with exactly   {{strategy.order.alert_message}}
+//   5. Notifications: tick "Webhook URL" and paste the URL from step 1.
+//   6. Create the alert.
+//
+// Messages this script sends for SPY:
+//   entry   {"action": "OPEN", "instrument": "SPY", "direction": "LONG"}
+//   stop    {"action": "CLOSE", "instrument": "SPY", "direction": "LONG"}
+//   target  {"action": "CLOSE", "instrument": "SPY", "direction": "LONG"}
+//
+// The stop and target messages are the same body. Nyria drops an identical body that
+// arrives twice within 30 seconds, and only one of the two exits fires per trade.
+//
+// The strategy's own quantity is not sent. Nyria sizes each order from the bot's budget per
+// entry. Run it on a paper bot before any live account sees it.
+//@version=6
+strategy("Nyria entry, stop and target example", overlay = true, default_qty_type = strategy.fixed, default_qty_value = 1)
+
+fastLength = input.int(9, "Fast SMA length", minval = 1)
+slowLength = input.int(21, "Slow SMA length", minval = 2)
+stopPct = input.float(1.0, "Stop distance, % below entry", minval = 0.1, step = 0.1)
+targetPct = input.float(2.0, "Target distance, % above entry", minval = 0.1, step = 0.1)
+
+fast = ta.sma(close, fastLength)
+slow = ta.sma(close, slowLength)
+
+nyriaMessage(string action, string direction) =>
+    '{"action": "' + action + '", "instrument": "' + syminfo.ticker + '", "direction": "' + direction + '"}'
+
+if ta.crossover(fast, slow) and strategy.position_size == 0
+    strategy.entry("Long", strategy.long, alert_message = nyriaMessage("OPEN", "LONG"))
+
+stopPrice = strategy.position_avg_price * (1 - stopPct / 100)
+targetPrice = strategy.position_avg_price * (1 + targetPct / 100)
+
+if strategy.position_size > 0
+    strategy.exit("Stop", "Long", stop = stopPrice, alert_message = nyriaMessage("CLOSE", "LONG"))
+    strategy.exit("Target", "Long", limit = targetPrice, alert_message = nyriaMessage("CLOSE", "LONG"))
+
+plot(fast, "Fast SMA", color = color.teal)
+plot(slow, "Slow SMA", color = color.orange)
+plot(strategy.position_size > 0 ? stopPrice : na, "Stop", color = color.red, style = plot.style_linebr)
+plot(strategy.position_size > 0 ? targetPrice : na, "Target", color = color.green, style = plot.style_linebr)

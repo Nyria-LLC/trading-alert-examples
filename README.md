@@ -6,6 +6,13 @@ Copy-pasteable alert messages for [Nyria](https://nyria.io), which turns trade a
 
 Every alert in this repository is listed in [`alerts.json`](alerts.json) and checked by [`scripts/check_examples.py`](scripts/check_examples.py). Stock, option and crypto spot alerts run through Nyria's public [alert tester](https://nyria.io/tools/alert-tester), so each is read the way this page says it is. The tester has no futures or perps asset type, so those alerts are checked offline against the fields in the [webhook payload reference](https://docs.nyria.io/webhook-reference).
 
+## For developers
+
+- Send an alert from code: [`examples/python/send_alert.py`](examples/python/send_alert.py), [`examples/webhook/send_alert.mjs`](examples/webhook/send_alert.mjs) (Node) and [`examples/webhook/send_alert.sh`](examples/webhook/send_alert.sh) (curl). Each reads the webhook URL from `NYRIA_WEBHOOK_URL`, never from a file.
+- A Pine v6 strategy with an entry, a stop and a target: [`strategy_entry_stop_target.pine`](examples/tradingview/pine/strategy_entry_stop_target.pine). Nyria sends market and limit orders only, so the stop and the target each send a `CLOSE` alert.
+- Check one payload before it fires: `python3 scripts/check_payload.py alert.json` (add `--tester` to have Nyria's public tester read it too). Its tests: `python3 scripts/test_check_payload.py`.
+- Paper trade from an AI agent over MCP: [`examples/mcp/`](examples/mcp/README.md).
+
 ## Questions answered
 
 - [How do I automate TradingView alerts to a broker?](#quick-start)
