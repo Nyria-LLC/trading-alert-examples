@@ -68,7 +68,7 @@ File: [`stock-close-long.json`](stock-close-long.json)
 
 ### Options
 
-**Single call, contract in the alert.** For a strategy set to Provided in alert. Buys to open the SPY 780 call that expires 2026-12-18.
+**Single call, contract in the alert.** For a strategy set to Provided in alert. Buys to open the SPY 780 call that expires 2027-03-19.
 
 ```json
 {
@@ -79,7 +79,7 @@ File: [`stock-close-long.json`](stock-close-long.json)
     {
       "side": "CALL",
       "strike": 780,
-      "expiration": "2026-12-18",
+      "expiration": "2027-03-19",
       "action": "buy_to_open"
     }
   ]
@@ -99,7 +99,7 @@ File: [`option-call-by-legs.json`](option-call-by-legs.json)
     {
       "side": "CALL",
       "strike": 780,
-      "expiration": "2026-12-18",
+      "expiration": "2027-03-19",
       "action": "sell_to_close"
     }
   ]

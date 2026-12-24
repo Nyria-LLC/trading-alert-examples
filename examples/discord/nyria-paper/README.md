@@ -19,7 +19,7 @@ To automate Discord alerts to Nyria Paper, invite the Nyria bot to a Discord ser
 
 ## What must the alert say?
 
-Nyria needs three things from an alert: a ticker, a direction (long or short) and an action (open or close). There is no fixed template. Write the call the way a trader would: `SPY long entry`, `BTO SPY 12/18 780C`, `Close SPY long`. Case, trailing punctuation, emoji and `@everyone` are ignored. Nyria reads one channel, from any member, bot or webhook, and does not read edits.
+Nyria needs three things from an alert: a ticker, a direction (long or short) and an action (open or close). There is no fixed template. Write the call the way a trader would: `SPY long entry`, `BTO SPY 3/19 780C`, `Close SPY long`. Case, trailing punctuation, emoji and `@everyone` are ignored. Nyria reads one channel, from any member, bot or webhook, and does not read edits.
 
 ## Alert messages
 
@@ -80,7 +80,7 @@ File: [`close-sentence.txt`](close-sentence.txt)
 **Buy to open a call.** Buys to open the SPY 780 call that expires 12/18.
 
 ```text
-BTO SPY 12/18 780C
+BTO SPY 3/19 780C
 ```
 
 File: [`option-bto.txt`](option-bto.txt)
@@ -88,7 +88,7 @@ File: [`option-bto.txt`](option-bto.txt)
 **Sell to close a call.** Closes the SPY long option position.
 
 ```text
-STC SPY 780c 12/18
+STC SPY 780c 3/19
 ```
 
 File: [`option-stc.txt`](option-stc.txt)
@@ -96,15 +96,15 @@ File: [`option-stc.txt`](option-stc.txt)
 **Buy to open with a price.** Buys to open the AAPL 345 call that expires 11/20. The order type comes from the strategy's setting.
 
 ```text
-BTO AAPL 345c 11/20 @ 12.50
+BTO AAPL 345c 2/19 @ 12.50
 ```
 
 File: [`option-bto-premium.txt`](option-bto-premium.txt)
 
-**Call spread in one line.** Buys the 780 call and sells the 785 call, both expiring 12/18, as one spread.
+**Call spread in one line.** Buys the 780 call and sells the 785 call, both expiring 3/19, as one spread.
 
 ```text
-SPY 12/18 780C/785C bull call spread
+SPY 3/19 780C/785C bull call spread
 ```
 
 File: [`option-spread.txt`](option-spread.txt)
@@ -139,7 +139,7 @@ File: [`not-an-alert.txt`](not-an-alert.txt)
 
 ## How do options alerts work at Nyria Paper?
 
-Nyria Paper takes options as single legs or spreads of up to 4 legs, sent as one order. Write the contract the way the caller already does, as `BTO SPY 12/18 780C`, and set the strategy's contract selection to Provided in alert. Always include the expiration. On a Provided in alert strategy, an entry with no date uses the nearest listed expiration, which can be today's. Or set the strategy to From my rules and let its leg rules pick the contract.
+Nyria Paper takes options as single legs or spreads of up to 4 legs, sent as one order. Write the contract the way the caller already does, as `BTO SPY 3/19 780C`, and set the strategy's contract selection to Provided in alert. Always include the expiration. On a Provided in alert strategy, an entry with no date uses the nearest listed expiration, which can be today's. Or set the strategy to From my rules and let its leg rules pick the contract.
 
 ## Can I trade crypto at Nyria Paper?
 

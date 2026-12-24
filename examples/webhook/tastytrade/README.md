@@ -143,7 +143,7 @@ File: [`plain-text.txt`](plain-text.txt)
 
 File: [`option-by-rules.json`](option-by-rules.json)
 
-**Single call, contract in the alert.** For a strategy set to Provided in alert. Buys to open the SPY 780 call that expires 2026-12-18.
+**Single call, contract in the alert.** For a strategy set to Provided in alert. Buys to open the SPY 780 call that expires 2027-03-19.
 
 ```json
 {
@@ -154,7 +154,7 @@ File: [`option-by-rules.json`](option-by-rules.json)
     {
       "side": "CALL",
       "strike": 780,
-      "expiration": "2026-12-18",
+      "expiration": "2027-03-19",
       "action": "buy_to_open"
     }
   ]
@@ -174,7 +174,7 @@ File: [`option-call-by-legs.json`](option-call-by-legs.json)
     {
       "side": "CALL",
       "strike": 780,
-      "expiration": "2026-12-18",
+      "expiration": "2027-03-19",
       "action": "sell_to_close"
     }
   ]
@@ -194,13 +194,13 @@ File: [`option-call-close.json`](option-call-close.json)
     {
       "side": "CALL",
       "strike": 780,
-      "expiration": "2026-12-18",
+      "expiration": "2027-03-19",
       "action": "buy_to_open"
     },
     {
       "side": "CALL",
       "strike": 785,
-      "expiration": "2026-12-18",
+      "expiration": "2027-03-19",
       "action": "sell_to_open"
     }
   ]
@@ -221,13 +221,13 @@ File: [`option-call-spread.json`](option-call-spread.json)
     {
       "side": "CALL",
       "strike": 800,
-      "expiration": "2026-12-18",
+      "expiration": "2027-03-19",
       "action": "sell_to_open"
     },
     {
       "side": "CALL",
       "strike": 805,
-      "expiration": "2026-12-18",
+      "expiration": "2027-03-19",
       "action": "buy_to_open"
     }
   ]
@@ -248,25 +248,25 @@ File: [`option-credit-spread.json`](option-credit-spread.json)
     {
       "side": "PUT",
       "strike": 745,
-      "expiration": "2026-12-18",
+      "expiration": "2027-03-19",
       "action": "sell_to_open"
     },
     {
       "side": "PUT",
       "strike": 740,
-      "expiration": "2026-12-18",
+      "expiration": "2027-03-19",
       "action": "buy_to_open"
     },
     {
       "side": "CALL",
       "strike": 800,
-      "expiration": "2026-12-18",
+      "expiration": "2027-03-19",
       "action": "sell_to_open"
     },
     {
       "side": "CALL",
       "strike": 805,
-      "expiration": "2026-12-18",
+      "expiration": "2027-03-19",
       "action": "buy_to_open"
     }
   ]

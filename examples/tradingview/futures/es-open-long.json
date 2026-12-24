@@ -1,0 +1,6 @@
+{
+  "action": "OPEN",
+  "instrument": "ES",
+  "direction": "LONG",
+  "order_type": "market"
+}

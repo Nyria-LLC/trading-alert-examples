@@ -26,8 +26,8 @@ The message does not change with the broker. Every line is read back by Nyria's 
 | `SPY short entry` | Open a short SPY position |
 | `Close SPY long` | Close the SPY long |
 | `Sold NVDA, closing the long` | Close the NVDA long |
-| `BTO SPY 12/18 780C` | Buy to open the SPY 780 call that expires 12/18 |
-| `STC SPY 780c 12/18` | Sell to close, which closes the SPY long option position |
+| `BTO SPY 3/19 780C` | Buy to open the SPY 780 call that expires 3/19 |
+| `STC SPY 780c 3/19` | Sell to close, which closes the SPY long option position |
 | `Long BTC here` | Buy BTC spot (Alpaca and Nyria Paper) |
 | `watching TSLA into earnings, no position yet` | Refused: it holds no trade |
 

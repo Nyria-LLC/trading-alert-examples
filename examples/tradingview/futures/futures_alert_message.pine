@@ -1,0 +1,48 @@
+// Nyria example: a futures strategy that sends one JSON alert per order fill.
+//
+// Use it on a continuous futures chart such as ES1!, NQ1!, MES1! or MNQ1!.
+//   1. In Nyria, create a strategy with TradingView as the alert source and Futures as the
+//      asset type, and copy the webhook URL from its Integration tab. It has the form
+//      https://trades.nyria.io/webhooks/<your-strategy-token>
+//   2. Add this script to the chart and open the alert dialog (Alt+A, or Option+A on a Mac).
+//   3. Condition: this strategy, "Order fills only".
+//   4. Message: replace the text with exactly   {{strategy.order.alert_message}}
+//   5. Notifications: tick "Webhook URL" and paste the URL from step 1.
+//
+// syminfo.root turns ES1! into ES, so the alert names the contract root that Nyria trades in
+// the front month. Messages this script sends on ES1! with Direction set to Long:
+//   {"action": "OPEN", "instrument": "ES", "direction": "LONG"}
+//   {"action": "CLOSE", "instrument": "ES", "direction": "LONG"}
+//
+// The script trades one direction at a time, so every fill is a plain open or a plain close.
+// A reversal from long to short in one order would be two actions in one alert.
+// The contract count is not sent. The Nyria bot sets it. Run it on a paper bot first.
+//@version=6
+strategy("Nyria futures alert_message example: SMA cross", overlay = true, default_qty_type = strategy.fixed, default_qty_value = 1)
+
+direction = input.string("Long", "Direction", options = ["Long", "Short"])
+fastLength = input.int(9, "Fast SMA length", minval = 1)
+slowLength = input.int(21, "Slow SMA length", minval = 2)
+
+fast = ta.sma(close, fastLength)
+slow = ta.sma(close, slowLength)
+
+plot(fast, "Fast SMA", color = color.teal)
+plot(slow, "Slow SMA", color = color.orange)
+
+nyriaMessage(string action, string side) =>
+    '{"action": "' + action + '", "instrument": "' + syminfo.root + '", "direction": "' + side + '"}'
+
+crossUp = ta.crossover(fast, slow)
+crossDown = ta.crossunder(fast, slow)
+
+if direction == "Long"
+    if crossUp and strategy.position_size == 0
+        strategy.entry("Long", strategy.long, alert_message = nyriaMessage("OPEN", "LONG"))
+    if crossDown and strategy.position_size > 0
+        strategy.close("Long", alert_message = nyriaMessage("CLOSE", "LONG"))
+else
+    if crossDown and strategy.position_size == 0
+        strategy.entry("Short", strategy.short, alert_message = nyriaMessage("OPEN", "SHORT"))
+    if crossUp and strategy.position_size < 0
+        strategy.close("Short", alert_message = nyriaMessage("CLOSE", "SHORT"))

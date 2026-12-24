@@ -277,7 +277,7 @@ Nyria reads one channel of a server you run. Post the call the way a trader woul
 
 ```text
 SPY long entry
-BTO SPY 12/18 780C
+BTO SPY 3/19 780C
 Close SPY long
 ```
 
@@ -289,7 +289,7 @@ Nyria reads one group or channel you run, as an admin that only reads. The same 
 
 ```text
 long SPY here
-STC SPY 780c 12/18
+STC SPY 780c 3/19
 Close SPY long
 ```
 
@@ -340,7 +340,7 @@ A single call named in a webhook:
     {
       "side": "CALL",
       "strike": 780,
-      "expiration": "2026-12-18",
+      "expiration": "2027-03-19",
       "action": "buy_to_open"
     }
   ]
@@ -358,13 +358,13 @@ A call spread, as one order:
     {
       "side": "CALL",
       "strike": 780,
-      "expiration": "2026-12-18",
+      "expiration": "2027-03-19",
       "action": "buy_to_open"
     },
     {
       "side": "CALL",
       "strike": 785,
-      "expiration": "2026-12-18",
+      "expiration": "2027-03-19",
       "action": "sell_to_open"
     }
   ]
@@ -374,8 +374,8 @@ A call spread, as one order:
 The same idea in chat:
 
 ```text
-BTO SPY 12/18 780C
-SPY 12/18 780C/785C bull call spread
+BTO SPY 3/19 780C
+SPY 3/19 780C/785C bull call spread
 ```
 
 Change the strikes and the expiration to a contract that exists on the day you use them. The checker fails an example whose date has passed. A spread has defined risk only when every leg fills; if a broker rejects a protective long leg, a short leg can be left open. Files: [`option-call-by-legs.json`](examples/webhook/schwab/option-call-by-legs.json), [`option-call-spread.json`](examples/webhook/schwab/option-call-spread.json), [`option-iron-condor.json`](examples/webhook/schwab/option-iron-condor.json).

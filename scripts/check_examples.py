@@ -70,6 +70,7 @@ DOCUMENTED_KEYS = {"ticker", "instrument", "symbol", "action", "direction", "pri
 
 TRANSIENT_CODES = {"AI_UNAVAILABLE", "UNAVAILABLE"}
 MAX_WAIT = 90  # longest Retry-After, in seconds, the script will sit through
+BARE_DATE_HORIZON = 200  # days; a bare m/d whose next occurrence is further off was written for a past date
 
 
 def normalize(s: str) -> str:
@@ -91,7 +92,13 @@ def load_text(entry: dict) -> str:
 
 
 def stale_dates(text: str, today: dt.date) -> list[str]:
-    """Dates in the alert that are already in the past: 2026-12-18, or a bare 12/18 this year."""
+    """Dates in the alert that are already in the past.
+
+    A dated expiration such as 2027-03-19 is stale the day after it. A bare 3/19 is read the way a
+    trader means it, as its next occurrence, so in December it is next March. It counts as stale
+    once that next occurrence is more than BARE_DATE_HORIZON days away, which means the date the
+    example was written for has passed.
+    """
     out = []
     for m in re.finditer(r"\b(\d{4})-(\d{2})-(\d{2})\b", text):
         try:
@@ -103,7 +110,10 @@ def stale_dates(text: str, today: dt.date) -> list[str]:
         month, day = int(m[1]), int(m[2])
         if 1 <= month <= 12 and 1 <= day <= 31:
             try:
-                if dt.date(today.year, month, day) < today:
+                upcoming = dt.date(today.year, month, day)
+                if upcoming < today:
+                    upcoming = dt.date(today.year + 1, month, day)
+                if (upcoming - today).days > BARE_DATE_HORIZON:
                     out.append(m[0])
             except ValueError:
                 out.append(m[0])

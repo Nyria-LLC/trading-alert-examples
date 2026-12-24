@@ -6,7 +6,7 @@
     {
       "side": "CALL",
       "strike": 780,
-      "expiration": "2026-12-18",
+      "expiration": "2027-03-19",
       "action": "buy_to_open"
     }
   ]

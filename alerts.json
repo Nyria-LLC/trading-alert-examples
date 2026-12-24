@@ -1946,5 +1946,40 @@
       "asset": "crypto",
       "instrument": "SOLUSDT"
     }
+  },
+  {
+    "id": "tradingview/futures-es-open-long",
+    "source": "tradingview",
+    "asset": "futures",
+    "tester": "none",
+    "orders": [
+      "market"
+    ],
+    "files": [
+      "examples/tradingview/futures/es-open-long.json"
+    ],
+    "expect": {
+      "action": "OPEN",
+      "direction": "LONG",
+      "instrument": "ES",
+      "orderType": "market"
+    }
+  },
+  {
+    "id": "tradingview/futures-es-close-long",
+    "source": "tradingview",
+    "asset": "futures",
+    "tester": "none",
+    "orders": [
+      "market"
+    ],
+    "files": [
+      "examples/tradingview/futures/es-close-long.json"
+    ],
+    "expect": {
+      "action": "CLOSE",
+      "direction": "LONG",
+      "instrument": "ES"
+    }
   }
 ]
