@@ -46,8 +46,9 @@ stopPrice = strategy.position_avg_price * (1 - stopPct / 100)
 targetPrice = strategy.position_avg_price * (1 + targetPct / 100)
 
 if strategy.position_size > 0
-    strategy.exit("Stop", "Long", stop = stopPrice, alert_message = nyriaMessage("CLOSE", "LONG"))
-    strategy.exit("Target", "Long", limit = targetPrice, alert_message = nyriaMessage("CLOSE", "LONG"))
+    // One call carries both prices. A second strategy.exit() on the same entry would be ignored,
+    // because the first one already covers the whole position.
+    strategy.exit("Exit", "Long", stop = stopPrice, limit = targetPrice, alert_message = nyriaMessage("CLOSE", "LONG"))
 
 plot(fast, "Fast SMA", color = color.teal)
 plot(slow, "Slow SMA", color = color.orange)
