@@ -51,7 +51,7 @@ TradingView fills only the placeholders it publishes. A name it does not know, s
 
 ## Options and crypto
 
-TradingView options strategies always use "From my rules": the alert says the direction and the strategy's leg rules pick the strike and expiration. `options-by-rules-entry.json` is the same message as a stock, and `options-spread-limit-entry.json` adds a net limit price for a multi-leg entry. Options go to Schwab, Tradier, tastytrade and Alpaca as single legs or spreads of up to 4 legs.
+TradingView options strategies always use "From my rules": the alert says the direction and the strategy's leg rules pick the strike and expiration. `options-by-rules-entry.json` is the same message as a stock, and `options-spread-limit-entry.json` adds a net limit price for a multi-leg entry. Options go to Schwab, Tradier, tastytrade and Alpaca as single legs or spreads of up to 4 legs. A Pine strategy that sends these from a stock or ETF chart is in [options](options/README.md).
 
 Crypto spot works at Alpaca and on Nyria Paper with the same message shape on a crypto ticker such as `BTCUSD`. Schwab, Tradier and tastytrade do not carry crypto through Nyria.
 

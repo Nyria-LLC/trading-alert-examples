@@ -294,7 +294,74 @@
       "instrument": "SPY",
       "asset": "options",
       "picksBy": "delta",
-      "orderType": "limit"
+      "orderType": "limit",
+      "limitPrice": 1.5
+    }
+  },
+  {
+    "id": "tradingview/options-open-long",
+    "source": "tradingview",
+    "asset": "options",
+    "contract": "delta",
+    "files": [
+      "examples/tradingview/options/open-long.json"
+    ],
+    "expect": {
+      "action": "OPEN",
+      "direction": "LONG",
+      "instrument": "SPY",
+      "asset": "options",
+      "picksBy": "delta"
+    }
+  },
+  {
+    "id": "tradingview/options-close-long",
+    "source": "tradingview",
+    "asset": "options",
+    "contract": "delta",
+    "files": [
+      "examples/tradingview/options/close-long.json"
+    ],
+    "expect": {
+      "action": "CLOSE",
+      "direction": "LONG",
+      "instrument": "SPY",
+      "asset": "options",
+      "picksBy": "delta"
+    }
+  },
+  {
+    "id": "tradingview/options-open-short",
+    "source": "tradingview",
+    "asset": "options",
+    "contract": "delta",
+    "files": [
+      "examples/tradingview/options/open-short.json"
+    ],
+    "expect": {
+      "action": "OPEN",
+      "direction": "SHORT",
+      "instrument": "SPY",
+      "asset": "options",
+      "picksBy": "delta"
+    }
+  },
+  {
+    "id": "tradingview/options-open-long-net-limit",
+    "source": "tradingview",
+    "asset": "options",
+    "contract": "delta",
+    "files": [
+      "examples/tradingview/options/open-long-net-limit.json"
+    ],
+    "expect": {
+      "action": "OPEN",
+      "direction": "LONG",
+      "instrument": "SPY",
+      "asset": "options",
+      "picksBy": "delta",
+      "orderType": "limit",
+      "limitPrice": 1.5
     }
   },
   {

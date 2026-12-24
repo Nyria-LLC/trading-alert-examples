@@ -1,0 +1,53 @@
+// Nyria example: a strategy on a stock or ETF chart whose fills become options orders.
+//
+// Use it on the underlying, such as SPY, QQQ or NVDA. The alert never names a contract.
+//   1. In Nyria, create a strategy with TradingView as the alert source and Options as the
+//      asset type. Set the long side's legs (for example, buy a call at 0.40 delta) and the
+//      short side's legs (for example, buy a put), and copy the webhook URL from its
+//      Integration tab. It has the form https://trades.nyria.io/webhooks/<your-strategy-token>
+//   2. Add this script to the chart and open the alert dialog (Alt+A, or Option+A on a Mac).
+//   3. Condition: this strategy, "Order fills only".
+//   4. Message: replace the text with exactly   {{strategy.order.alert_message}}
+//   5. Notifications: tick "Webhook URL" and paste the URL from step 1.
+//
+// Messages this script sends on SPY with Direction set to Long:
+//   {"ticker": "SPY", "action": "OPEN", "direction": "LONG"}
+//   {"ticker": "SPY", "action": "CLOSE", "direction": "LONG"}
+// LONG opens the strategy's long-side legs and SHORT its short-side legs. The strategy's
+// rules pick the strike and the expiration. With "Spread net limit" above 0 the entry also
+// carries "order_type": "limit" and "limit_price", and a multi-leg strategy opens every leg as one
+// order at that net price.
+//
+// The script trades one direction at a time, so every fill is a plain open or a plain close.
+// The number of contracts is not sent. The Nyria bot sets it. Run it on a paper bot first.
+//@version=6
+strategy("Nyria options alert_message example: SMA cross", overlay = true, default_qty_type = strategy.fixed, default_qty_value = 1)
+
+direction = input.string("Long", "Direction", options = ["Long", "Short"])
+fastLength = input.int(9, "Fast SMA length", minval = 1)
+slowLength = input.int(21, "Slow SMA length", minval = 2)
+netLimit = input.float(0.0, "Spread net limit (0 sends a market entry)", minval = 0.0, step = 0.05)
+
+fast = ta.sma(close, fastLength)
+slow = ta.sma(close, slowLength)
+
+plot(fast, "Fast SMA", color = color.teal)
+plot(slow, "Slow SMA", color = color.orange)
+
+nyriaMessage(string action, string side) =>
+    string limitPart = action == "OPEN" and netLimit > 0 ? ', "order_type": "limit", "limit_price": ' + str.tostring(netLimit, "0.00") : ""
+    '{"ticker": "' + syminfo.ticker + '", "action": "' + action + '", "direction": "' + side + '"' + limitPart + '}'
+
+crossUp = ta.crossover(fast, slow)
+crossDown = ta.crossunder(fast, slow)
+
+if direction == "Long"
+    if crossUp and strategy.position_size == 0
+        strategy.entry("Long", strategy.long, alert_message = nyriaMessage("OPEN", "LONG"))
+    if crossDown and strategy.position_size > 0
+        strategy.close("Long", alert_message = nyriaMessage("CLOSE", "LONG"))
+else
+    if crossDown and strategy.position_size == 0
+        strategy.entry("Short", strategy.short, alert_message = nyriaMessage("OPEN", "SHORT"))
+    if crossUp and strategy.position_size < 0
+        strategy.close("Short", alert_message = nyriaMessage("CLOSE", "SHORT"))

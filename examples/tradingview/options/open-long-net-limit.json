@@ -1,0 +1,7 @@
+{
+  "ticker": "SPY",
+  "action": "OPEN",
+  "direction": "LONG",
+  "order_type": "limit",
+  "limit_price": 1.50
+}

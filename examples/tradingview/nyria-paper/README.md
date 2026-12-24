@@ -150,7 +150,7 @@ File: [`options-by-rules-entry.json`](options-by-rules-entry.json)
 
 File: [`options-by-rules-exit.json`](options-by-rules-exit.json)
 
-**Multi-leg entry at a net price.** Opens the strategy's legs as one spread order, with the alert's price as the net limit.
+**Multi-leg entry at a net price.** Opens the strategy's legs as one spread order, with the alert's `limit_price` as the net limit.
 
 ```json
 {
@@ -158,7 +158,7 @@ File: [`options-by-rules-exit.json`](options-by-rules-exit.json)
   "instrument": "{{ticker}}",
   "direction": "LONG",
   "order_type": "limit",
-  "price": 1.50
+  "limit_price": 1.50
 }
 ```
 
@@ -192,7 +192,7 @@ File: [`crypto-exit.json`](crypto-exit.json)
 
 ## How do options alerts work at Nyria Paper?
 
-Nyria Paper takes options as single legs or spreads of up to 4 legs, sent as one order. For TradingView the contract always comes from the strategy's leg rules: the alert says the direction, and Nyria picks the strike and expiration by delta, by strikes from at-the-money, by target price or as an offset from another leg. The webhook has no field for delta or days to expiry. To open a spread at a net price, send `order_type` `limit` with a `price`; Nyria builds every leg from the rules and prices the spread at that price.
+Nyria Paper takes options as single legs or spreads of up to 4 legs, sent as one order. For TradingView the contract always comes from the strategy's leg rules: the alert says the direction, and Nyria picks the strike and expiration by delta, by strikes from at-the-money, by target price or as an offset from another leg. The webhook has no field for delta or days to expiry. To open a spread at a net price, send `order_type` `limit` with a `limit_price`; Nyria builds every leg from the rules and prices the spread at that price. On options `price` is read as the chart's price and does not set the limit.
 
 ## Can I trade crypto at Nyria Paper?
 

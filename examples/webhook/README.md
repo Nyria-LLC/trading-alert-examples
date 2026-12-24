@@ -73,7 +73,8 @@ curl -X POST "$NYRIA_WEBHOOK_URL" \
 | `action` | `OPEN` or `CLOSE` for entries and exits. `MODIFY` and `CANCEL` manage a working order. `buy`, `sell`, `entry` and `exit` also work. |
 | `direction` | `LONG` or `SHORT`. Send it with `OPEN` and `CLOSE`. |
 | `order_type` | `market` or `limit`. Read on alerts that name `action` and `direction`. |
-| `price` | The limit price, with `order_type` `limit`. For a multi-leg order, the net price. |
+| `price` | The limit price, with `order_type` `limit`, for stocks and crypto. On options it is read as the chart's price and does not set the limit. |
+| `limit_price` | The limit price; it wins over `price`. On options only `limit_price` sets the limit, and for a multi-leg order it is the net price. |
 | `marketPosition`, `prevMarketPosition` | TradingView's position before and after a fill. Send both and Nyria works out the action and direction. |
 | `legs` | Option legs: `side`, `strike`, `expiration`, `action` (`buy_to_open`, `sell_to_open`, `buy_to_close`, `sell_to_close`). Up to 4, all on one expiration. |
 | `metadata.message_id` | A value Nyria compares to spot duplicates instead of hashing the whole body. |

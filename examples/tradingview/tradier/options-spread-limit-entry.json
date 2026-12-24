@@ -3,5 +3,5 @@
   "instrument": "{{ticker}}",
   "direction": "LONG",
   "order_type": "limit",
-  "price": 1.50
+  "limit_price": 1.50
 }

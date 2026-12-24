@@ -180,6 +180,10 @@ def compare(reading: dict, expect: dict) -> list[str]:
         got = [[l["action"], l["side"], l["strike"]] for l in reading.get("legs", [])]
         if got != expect["legs"]:
             problems.append(f"legs: expected {expect['legs']}, read {got}")
+    if "limitPrice" in expect:
+        got = (reading.get("order") or {}).get("limitPrice")
+        if got is None or float(got) != float(expect["limitPrice"]):
+            problems.append(f"limitPrice: expected {expect['limitPrice']!r}, read {got!r}")
     if "picksBy" in expect and (reading.get("contract") or {}).get("picksBy") != expect["picksBy"]:
         problems.append(f"picksBy: expected {expect['picksBy']!r}, read {(reading.get('contract') or {}).get('picksBy')!r}")
     return problems

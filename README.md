@@ -19,6 +19,7 @@ Every alert in this repository is listed in [`alerts.json`](alerts.json) and che
 - [How do I automate TradingView alerts to Charles Schwab, Tradier, tastytrade, Alpaca or Nyria Paper?](#tradingview-alerts-to-each-broker)
 - [How do I send alerts from TrendSpider, Discord, Telegram, Python or a custom webhook?](#alert-sources)
 - [Can alerts trade options and multi-leg spreads?](#options-single-and-multi-leg)
+- [How do I automate options trades from TradingView alerts?](examples/tradingview/options/README.md)
 - [Can alerts trade crypto?](#crypto)
 - [How do I automate TradingView alerts to Binance, Coinbase, Kraken, MEXC or OKX?](#crypto)
 - [Can alerts trade futures such as ES and NQ?](#futures)
@@ -324,7 +325,7 @@ The answer is `200` with `"status": "processed"` when Nyria handed the alert to 
 
 ## Options, single and multi-leg
 
-Options strategies hold up to 4 legs, all on one expiration, which covers single calls and puts, verticals and iron condors. Calendars, diagonals and ratio spreads cannot be built. A spread goes to the broker as one order. The contract comes from one of two places:
+Options strategies hold up to 4 legs, all on one expiration, which covers single calls and puts, verticals and iron condors. Calendars, diagonals and ratio spreads cannot be built. A spread goes to the broker as one order. TradingView options alerts, with a Pine strategy that compiles and four checked messages, are in [examples/tradingview/options](examples/tradingview/options/README.md). The contract comes from one of two places:
 
 - **From my rules.** The alert only says the direction. The strategy's leg rules pick the strike and expiration, by delta, by strikes from at-the-money, by target price or as an offset from another leg. TradingView options strategies always work this way.
 - **Provided in alert.** The alert names the contract. Use it with Discord, Telegram or your own code.
