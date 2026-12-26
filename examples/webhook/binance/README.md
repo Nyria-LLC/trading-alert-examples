@@ -72,9 +72,9 @@ File: [`crypto-close-long.json`](crypto-close-long.json)
 
 An alert cannot:
 
-- **Set the size.** Each bot sizes every order from its own budget per entry. A `quantity` or `notional` key on an entry is ignored.
+- **Set the size.** Each bot sizes every order from its own budget per entry. A `quantity` or `notional` key on an entry never sets a bot's size.
 - **Attach a stop loss or take profit.** Nyria sends no stop, bracket, OCO or trailing order to the broker. Exits come from your exit alerts.
-- **Close part of a position.** A close closes the whole open position.
+- **Close part of a position, unless the strategy allows trims.** Turn on Allow trims, give the entry a quantity, then close with a percent or quantity. Spreads close in full.
 - **Be read twice.** The same body again within 30 seconds, or within 5 minutes with nothing else in between, is dropped as a duplicate.
 
 ## Binance notes

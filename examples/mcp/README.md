@@ -39,7 +39,7 @@ The server offers eight tools. `nyria_preview_alert` reads an alert and places n
 
 - It names a ticker, a side and whether it opens or closes: `OPEN SPY LONG`, `CLOSE SPY LONG`.
 - It cannot set the size. Each bot sizes the order from its own budget per entry.
-- A close closes the whole position.
+- A close closes the whole position. With Allow trims on, a percent or quantity closes part. Spreads close in full.
 - A live account refuses `stop_loss` and `take_profit`. Send a stop or a target as its own `CLOSE` alert.
 
 Check a JSON alert before the agent sends it with [`scripts/check_payload.py`](../../scripts/check_payload.py).

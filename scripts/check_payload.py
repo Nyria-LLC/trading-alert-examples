@@ -114,8 +114,14 @@ def check(body) -> tuple[list[str], list[str]]:
     if "order_duration" in body:
         errors.append("order_duration is refused; duration is a strategy setting")
     for key in PARTIAL_KEYS:
-        if key in body and not (is_number(body[key]) and body[key] >= 100):
-            errors.append(f"{key} below 100 is refused; a close closes the whole position")
+        if key not in body or (is_number(body[key]) and body[key] >= 100):
+            continue
+        if key != "percent":
+            errors.append(f"{key} is not a trim field; use percent or quantity")
+        elif "legs" in body:
+            errors.append("percent on a multi-leg close is refused; send the close without it")
+        else:
+            warnings.append("percent closes part only with Allow trims on; otherwise the whole position closes")
     if "bots" in body:
         bots = body["bots"]
         if not isinstance(bots, list) or not 1 <= len(bots) <= 20:
@@ -128,7 +134,7 @@ def check(body) -> tuple[list[str], list[str]]:
             warnings.append(f"{key} is refused on live accounts and nothing is sent; send the stop or target as a CLOSE alert")
     for key in ("quantity", "notional"):
         if key in body:
-            warnings.append(f"{key} is ignored; each bot sizes the order from its own budget per entry")
+            warnings.append(f"{key} never sets a bot's size; with Allow trims on it is only used to count trims")
     for key in sorted(set(body) - KNOWN_KEYS):
         warnings.append(f"'{key}' is not a documented field and Nyria ignores it")
 

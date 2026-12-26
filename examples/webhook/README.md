@@ -79,7 +79,7 @@ curl -X POST "$NYRIA_WEBHOOK_URL" \
 | `legs` | Option legs: `side`, `strike`, `expiration`, `action` (`buy_to_open`, `sell_to_open`, `buy_to_close`, `sell_to_close`). Up to 4, all on one expiration. |
 | `metadata.message_id` | A value Nyria compares to spot duplicates instead of hashing the whole body. |
 
-An alert cannot set the entry size; Nyria ignores a `quantity` or `notional` key on an entry. Size comes from the bot's budget. Nyria places market and limit orders only.
+An alert cannot set the entry size; a `quantity` or `notional` key never sets a bot's size. Size comes from the bot's budget. Nyria places market and limit orders only.
 
 `MODIFY` re-prices a resting limit order and works at Tradier and Alpaca. `CANCEL` pulls a resting entry. Schwab and tastytrade refuse `MODIFY`, so send `CANCEL` and a new `OPEN` there. Both are described in the [webhook reference](https://docs.nyria.io/webhook-reference) and are not part of the tester-checked set in this repository.
 

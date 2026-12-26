@@ -447,9 +447,9 @@ Webull connects in Beta, for stocks and options. The alert is the same as at the
 
 - An alert needs a ticker, a direction (long or short) and an action (open or close), as JSON or as words. There is no fixed template.
 - `ticker`, `instrument` and `symbol` mean the same thing. `action` is `OPEN` or `CLOSE`; Nyria also maps `buy` and `sell`, and reads them against the strategy's settings.
-- An alert cannot set the size of an entry. Each bot sizes every order from its own budget per entry, and a `quantity` or `notional` key is ignored.
+- An alert cannot set the size of an entry. Each bot sizes every order from its own budget per entry, and a `quantity` or `notional` key never sets a bot's size.
 - Nyria places market and limit orders only. It attaches no stop or target; exits come from your exit alerts.
-- A close closes the whole open position. There is no partial-close field.
+- A close closes the whole open position. With Allow trims on, a percent or quantity closes part. Spreads close in full.
 - An identical body that repeats straight after the first is dropped as a duplicate, so a double send does not open two positions.
 - A `200` from the webhook means Nyria read the alert and handed it to your bots. It does not mean the broker filled anything. The bot's Logs tab shows what the broker did.
 - TradingView can send an alert up to a minute late, and Discord, Telegram and TrendSpider add their own delivery time. Plan for 30 to 60 seconds.

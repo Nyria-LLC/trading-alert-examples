@@ -56,7 +56,7 @@ File: [`buy-minimal.json`](buy-minimal.json)
 
 File: [`stock-open-long.json`](stock-open-long.json)
 
-**Long exit.** Closes the whole AAPL long. There is no partial-close field.
+**Long exit.** Closes the whole AAPL long. With Allow trims on, add `percent` or `quantity` to close part.
 
 ```json
 {
@@ -393,7 +393,7 @@ tastytrade takes options as single legs or spreads of up to 4 legs, sent as one 
 
 ## Can I trade futures at tastytrade?
 
-Yes. tastytrade trades CME futures through Nyria, long and short, as market orders sent as Day. Stop, trailing, bracket and OCO orders are refused for futures, and Nyria does not roll a position. An alert cannot set the contract count: the bot does, and a `quantity` key is ignored. See [Futures in the docs](https://docs.nyria.io/equity-types#futures) and [which futures Nyria trades](https://nyria.io/futures).
+Yes. tastytrade trades CME futures through Nyria, long and short, as market orders sent as Day. Stop, trailing, bracket and OCO orders are refused for futures, and Nyria does not roll a position. An alert cannot set the contract count: the bot does, and a `quantity` key never sets a bot's size. See [Futures in the docs](https://docs.nyria.io/equity-types#futures) and [which futures Nyria trades](https://nyria.io/futures).
 
 ## Can I trade crypto at tastytrade?
 
@@ -403,9 +403,9 @@ No. Crypto trading has been disabled through tastytrade's API since 29 June 2026
 
 An alert cannot:
 
-- **Set the size.** Each bot sizes every order from its own budget per entry. A `quantity` or `notional` key on an entry is ignored.
+- **Set the size.** Each bot sizes every order from its own budget per entry. A `quantity` or `notional` key on an entry never sets a bot's size.
 - **Attach a stop or target.** Nyria places market and limit orders only. It sends no stop, bracket, OCO or trailing order to the broker. Exits come from your exit alerts.
-- **Close part of a position.** A close closes the whole open position.
+- **Close part of a position, unless the strategy allows trims.** Turn on Allow trims, give the entry a quantity, then close with a percent or quantity. Spreads close in full.
 - **Be read twice.** The same body again within 30 seconds, or within 5 minutes with nothing else in between, is dropped as a duplicate. Add a unique `metadata.message_id` to scale in.
 - **Trade crypto at tastytrade.** tastytrade does not carry crypto through Nyria. Use Alpaca or Nyria Paper.
 

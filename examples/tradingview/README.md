@@ -31,7 +31,7 @@ An alert cannot set the size of an entry. Each bot sizes every order from its ow
 
 A `strategy()` script has the `{{strategy.*}}` placeholders. One alert set to "Order fills only" fires on every fill, and the placeholders say which side filled. Nyria works out the action and direction from the change in position: `buy` with `long` after `flat` opens a long, `sell` with `flat` after `long` closes it, and `sell` with `short` after `flat` opens a short. See `strategy-order-fills.json` in any broker folder.
 
-An `indicator()` has no `{{strategy.*}}` values. An alert that carries them sends the placeholder text as typed and nothing trades. Write the side into the message and create one alert per side, as in `indicator-long-entry.json` and `indicator-long-exit.json`. `{{ticker}}` and `{{close}}` work on both kinds of script. A close closes the whole open position; there is no partial-close field.
+An `indicator()` has no `{{strategy.*}}` values. An alert that carries them sends the placeholder text as typed and nothing trades. Write the side into the message and create one alert per side, as in `indicator-long-entry.json` and `indicator-long-exit.json`. `{{ticker}}` and `{{close}}` work on both kinds of script. A close closes the whole open position. With Allow trims on, `percent` or `quantity` closes part.
 
 An indicator traded on four sides across five tickers means twenty alerts. As a strategy, the same script needs five. The [docs](https://docs.nyria.io/alerts/tradingview/indicator-to-strategy) walk through the conversion.
 

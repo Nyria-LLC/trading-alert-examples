@@ -176,9 +176,9 @@ No. Tradier does not offer crypto, so a crypto alert places no order there. Use 
 
 An alert cannot:
 
-- **Set the size.** Each bot sizes every order from its own budget per entry. A `quantity` or `notional` key on an entry is ignored.
+- **Set the size.** Each bot sizes every order from its own budget per entry. A `quantity` or `notional` key on an entry never sets a bot's size.
 - **Attach a stop or target.** Nyria places market and limit orders only. It sends no stop, bracket, OCO or trailing order to the broker. Exits come from your exit alerts.
-- **Close part of a position.** A close closes the whole open position.
+- **Close part of a position, unless the strategy allows trims.** Turn on Allow trims, give the entry a quantity, then close with a percent or quantity. Spreads close in full.
 - **Outrun delivery delays.** TradingView can send an alert up to a minute late and does not guarantee webhook delivery.
 - **Trade crypto at Tradier.** Tradier does not carry crypto through Nyria. Use Alpaca or Nyria Paper.
 

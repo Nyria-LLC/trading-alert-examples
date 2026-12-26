@@ -82,7 +82,7 @@ File: [`perps-btc-close-short.json`](perps-btc-close-short.json)
 
 An alert cannot:
 
-- **Set the size.** The bot sets it from its budget per entry, as notional in dollars. A `quantity` or `notional` key on an entry is ignored.
+- **Set the size.** The bot sets it from its budget per entry, as notional in dollars. A `quantity` or `notional` key on an entry never sets a bot's size.
 - **Place a stop, trailing or bracket order.** Nyria adds no stop and does not top up margin. Exits come from your exit alerts.
 - **Close part of a position.** An exit closes the position to flat.
 - **Be read twice.** The same body again within 30 seconds, or within 5 minutes with nothing else in between, is dropped as a duplicate.

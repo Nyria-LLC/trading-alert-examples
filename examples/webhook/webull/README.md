@@ -48,7 +48,7 @@ File: [`buy-minimal.json`](buy-minimal.json)
 
 File: [`stock-open-long.json`](stock-open-long.json)
 
-**Long exit.** Closes the whole AAPL long. There is no partial-close field.
+**Long exit.** Closes the whole AAPL long. With Allow trims on, add `percent` or `quantity` to close part.
 
 ```json
 {
@@ -64,8 +64,8 @@ File: [`stock-close-long.json`](stock-close-long.json)
 
 An alert cannot:
 
-- **Set the size.** Each bot sizes every order from its own budget per entry. A `quantity` or `notional` key on an entry is ignored.
-- **Close part of a position.** A close closes the whole open position.
+- **Set the size.** Each bot sizes every order from its own budget per entry. A `quantity` or `notional` key on an entry never sets a bot's size.
+- **Close part of a position, unless the strategy allows trims.** Turn on Allow trims, give the entry a quantity, then close with a percent or quantity. Spreads close in full.
 - **Be read twice.** The same body again within 30 seconds, or within 5 minutes with nothing else in between, is dropped as a duplicate.
 
 ## Webull notes

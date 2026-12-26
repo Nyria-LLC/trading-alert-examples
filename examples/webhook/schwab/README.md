@@ -56,7 +56,7 @@ File: [`buy-minimal.json`](buy-minimal.json)
 
 File: [`stock-open-long.json`](stock-open-long.json)
 
-**Long exit.** Closes the whole AAPL long. There is no partial-close field.
+**Long exit.** Closes the whole AAPL long. With Allow trims on, add `percent` or `quantity` to close part.
 
 ```json
 {
@@ -287,9 +287,9 @@ No. Schwab's API does not offer crypto, so a crypto alert places no order at Sch
 
 An alert cannot:
 
-- **Set the size.** Each bot sizes every order from its own budget per entry. A `quantity` or `notional` key on an entry is ignored.
+- **Set the size.** Each bot sizes every order from its own budget per entry. A `quantity` or `notional` key on an entry never sets a bot's size.
 - **Attach a stop or target.** Nyria places market and limit orders only. It sends no stop, bracket, OCO or trailing order to the broker. Exits come from your exit alerts.
-- **Close part of a position.** A close closes the whole open position.
+- **Close part of a position, unless the strategy allows trims.** Turn on Allow trims, give the entry a quantity, then close with a percent or quantity. Spreads close in full.
 - **Be read twice.** The same body again within 30 seconds, or within 5 minutes with nothing else in between, is dropped as a duplicate. Add a unique `metadata.message_id` to scale in.
 - **Trade crypto at Schwab.** Schwab does not carry crypto through Nyria. Use Alpaca or Nyria Paper.
 

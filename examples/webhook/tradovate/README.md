@@ -140,7 +140,7 @@ File: [`futures-mnq-close-short.json`](futures-mnq-close-short.json)
 
 An alert cannot:
 
-- **Set the number of contracts.** The bot sets it, as a contract count or as a budget per entry that buys whole contracts. A `quantity` or `notional` key on an entry is ignored.
+- **Set the number of contracts.** The bot sets it, as a contract count or as a budget per entry that buys whole contracts. A `quantity` or `notional` key on an entry never sets a bot's size.
 - **Place a stop, trailing, bracket or OCO order.** These are refused for futures, and the alert fails with a message that says so. Exits come from your exit alerts.
 - **Trade options on futures.** Nyria does not place them.
 - **Be read twice.** The same body again within 30 seconds, or within 5 minutes with nothing else in between, is dropped as a duplicate.

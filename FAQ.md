@@ -36,7 +36,7 @@ Yes, up to 4 legs on one expiration, sent to the broker as one order. For Tradin
 
 ## Can an alert set the order size or attach a stop loss?
 
-No to both. Each bot sizes every order from its own budget per entry, and a `quantity` or `notional` key is ignored. Nyria places market and limit orders only, with no stop, bracket, OCO or trailing order, so exits come from your exit alerts. More: [Known limitations](https://docs.nyria.io/limitations) and the [webhook payload reference](https://docs.nyria.io/webhook-reference).
+No to both. Each bot sizes every order from its own budget per entry, and a `quantity` or `notional` key never sets a bot's size. Nyria places market and limit orders only, with no stop, bracket, OCO or trailing order, so exits come from your exit alerts. More: [Known limitations](https://docs.nyria.io/limitations) and the [webhook payload reference](https://docs.nyria.io/webhook-reference).
 
 ## How do I test an automated strategy without risking money?
 

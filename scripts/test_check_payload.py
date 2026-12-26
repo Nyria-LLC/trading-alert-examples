@@ -48,8 +48,8 @@ class Payloads(unittest.TestCase):
     def test_stop_orders_are_refused(self):
         self.assertTrue(errors_of({"ticker": "SPY", "action": "OPEN", "direction": "LONG", "order_type": "stop"}))
 
-    def test_partial_close_is_refused(self):
-        self.assertTrue(errors_of({"ticker": "SPY", "action": "CLOSE", "direction": "LONG", "percent": 50}))
+    def test_partial_close_needs_allow_trims(self):
+        self.assertEqual(errors_of({"ticker": "SPY", "action": "CLOSE", "direction": "LONG", "percent": 50}), [])
         self.assertEqual(errors_of({"ticker": "SPY", "action": "CLOSE", "direction": "LONG", "percent": 100}), [])
 
     def test_order_duration_is_refused(self):
