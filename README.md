@@ -294,7 +294,7 @@ STC SPY 780c 3/19
 Close SPY long
 ```
 
-More: [examples/telegram](examples/telegram/README.md).
+More: [examples/telegram](examples/telegram/README.md), and [Telegram stock alerts traded for you](https://nyria.io/signals/telegram) on nyria.io.
 
 ### Python
 
